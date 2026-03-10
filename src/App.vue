@@ -1,10 +1,37 @@
 <template>
-  <div :class="['min-h-screen', isDark ? 'dark bg-background-dark' : 'bg-background']">
-    <div class="flex min-h-screen">
-      <Sidebar :active-view="currentView" @navigate="handleNavigation" />
+  <!-- LOGIN VIEW -->
+  <LoginView
+    v-if="!isAuthenticated"
+    @login="handleLogin"
+  />
 
-      <div class="flex min-h-screen flex-1 flex-col lg:ml-64">
-        <Navbar :is-dark="isDark" @toggle-theme="toggleTheme" />
+  <!-- MAIN APP -->
+  <div v-else :class="['min-h-screen', isDark ? 'dark bg-background-dark' : 'bg-background']">
+    <div class="flex min-h-screen">
+      <Sidebar
+        :active-view="currentView"
+        :is-open="sidebarOpen"
+        :is-collapsed="sidebarCollapsed"
+        :is-mobile="isMobile"
+        @navigate="handleNavigation"
+        @toggle="toggleSidebar"
+        @toggle-collapse="toggleSidebarCollapse"
+      />
+
+      <div
+        class="flex min-h-screen flex-1 flex-col transition-all duration-300"
+        :class="sidebarCollapsed ? 'lg:ml-16' : 'lg:ml-64'"
+      >
+        <Navbar
+          :is-dark="isDark"
+          :user-name="currentUser.name"
+          :user-role="currentUser.role"
+          :user-avatar="currentUser.avatar"
+          @toggle-theme="toggleTheme"
+          @logout="handleLogout"
+          @navigate="handleNavigation"
+          @toggle-sidebar="toggleSidebar"
+        />
 
         <main class="flex-1 bg-slate-50/60 px-4 pb-8 pt-4 dark:bg-slate-950">
           <div class="mx-auto max-w-6xl space-y-5">
@@ -198,6 +225,35 @@
               <DailyCheckinView
                 @complete-checkin="completeDailyCheckin"
               />
+            </template>
+
+            <!-- SERVICE VIEWS -->
+            <template v-else-if="currentView === 'psychiatric'">
+              <PsychiatricView />
+            </template>
+
+            <template v-else-if="currentView === 'psychotherapy'">
+              <PsychotherapyView />
+            </template>
+
+            <template v-else-if="currentView === 'family'">
+              <FamilyCounselingView />
+            </template>
+
+            <template v-else-if="currentView === 'pahulayan'">
+              <PahulayanView />
+            </template>
+
+            <template v-else-if="currentView === 'early-intervention'">
+              <EarlyInterventionView />
+            </template>
+
+            <template v-else-if="currentView === 'bright-start'">
+              <BrightStartView />
+            </template>
+
+            <template v-else-if="currentView === 'assessment'">
+              <PsychologicalAssessmentView />
             </template>
 
             <!-- DEFAULT FALLBACK -->
@@ -403,6 +459,7 @@ import Navbar from './components/Navbar.vue';
 import Sidebar from './components/Sidebar.vue';
 import UiModal from './components/UiModal.vue';
 import UiToast from './components/UiToast.vue';
+import LoginView from './views/LoginView.vue';
 
 // Import View Components
 import DashboardView from './views/DashboardView.vue';
@@ -426,6 +483,45 @@ import SettingsView from './views/SettingsView.vue';
 import PrivacyView from './views/PrivacyView.vue';
 import DailyCheckinView from './views/DailyCheckinView.vue';
 
+// Service Views
+import PsychiatricView from './views/PsychiatricView.vue';
+import PsychotherapyView from './views/PsychotherapyView.vue';
+import FamilyCounselingView from './views/FamilyCounselingView.vue';
+import PahulayanView from './views/PahulayanView.vue';
+import EarlyInterventionView from './views/EarlyInterventionView.vue';
+import BrightStartView from './views/BrightStartView.vue';
+import PsychologicalAssessmentView from './views/PsychologicalAssessmentView.vue';
+
+// Authentication State
+const isAuthenticated = ref(false);
+const currentUser = ref({
+  id: 0,
+  name: '',
+  email: '',
+  role: '',
+  avatar: '',
+});
+
+const handleLogin = (user: any) => {
+  currentUser.value = user;
+  isAuthenticated.value = true;
+  showToast(`Welcome back, ${user.name}!`);
+};
+
+const handleLogout = () => {
+  // Clear user data
+  currentUser.value = {
+    id: 0,
+    name: '',
+    email: '',
+    role: '',
+    avatar: '',
+  };
+  isAuthenticated.value = false;
+  currentView.value = 'dashboard';
+  showToast('You have been logged out successfully.');
+};
+
 // Navigation State
 const currentView = ref('dashboard');
 
@@ -443,9 +539,9 @@ const getViewTitle = (view: string) => {
     'journal': 'Journal',
     'meditation': 'Meditation',
     'breathing': 'Breathing Exercises',
-    'therapists': 'Therapists Directory',
+    'therapists': 'Our Team',
     'booking': 'Book Appointment',
-    'history': 'Session History',
+    'history': 'My Sessions',
     'habits': 'Habit Tracker',
     'programs': 'Mental Programs',
     'goals': 'Goal Setting',
@@ -457,12 +553,42 @@ const getViewTitle = (view: string) => {
     'profile': 'Profile',
     'settings': 'Settings',
     'privacy': 'Privacy',
+    'psychiatric': 'Psychiatric Consultations',
+    'psychotherapy': 'Psychological Consultations',
+    'family': 'Marriage & Family Counseling',
+    'pahulayan': 'Pahulayan Support Group',
+    'early-intervention': 'Early Intervention Program',
+    'bright-start': 'Bright Start Program',
+    'assessment': 'Psychological Assessment',
   };
   return titles[view] || view;
 };
 
 // Theme
 const isDark = ref(false);
+
+// Sidebar State
+const sidebarOpen = ref(false);
+const sidebarCollapsed = ref(false);
+const isMobile = ref(false);
+
+// Check if mobile on mount and on resize
+const checkMobile = () => {
+  isMobile.value = window.innerWidth < 1024;
+  if (!isMobile.value) {
+    sidebarOpen.value = true;
+  }
+};
+
+const toggleSidebar = () => {
+  sidebarOpen.value = !sidebarOpen.value;
+};
+
+const toggleSidebarCollapse = () => {
+  sidebarCollapsed.value = !sidebarCollapsed.value;
+  // Save preference to localStorage
+  localStorage.setItem('sidebarCollapsed', String(sidebarCollapsed.value));
+};
 
 // Modals
 const openMoodModal = ref(false);
@@ -1318,10 +1444,26 @@ const completeDailyCheckin = (checkinData: any) => {
 
 // Lifecycle
 onMounted(() => {
+  // Check for dark mode preference
   if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
     isDark.value = true;
     document.documentElement.classList.add('dark');
     userSettings.value.preferences.darkMode = true;
+  }
+
+  // Initialize sidebar state
+  checkMobile();
+  window.addEventListener('resize', checkMobile);
+
+  // Load sidebar collapsed preference
+  const savedCollapsed = localStorage.getItem('sidebarCollapsed');
+  if (savedCollapsed !== null) {
+    sidebarCollapsed.value = savedCollapsed === 'true';
+  }
+
+  // Close sidebar on mobile when clicking outside
+  if (isMobile.value) {
+    sidebarOpen.value = false;
   }
 });
 
@@ -1329,5 +1471,6 @@ onUnmounted(() => {
   if (meditationInterval) {
     clearInterval(meditationInterval);
   }
+  window.removeEventListener('resize', checkMobile);
 });
 </script>

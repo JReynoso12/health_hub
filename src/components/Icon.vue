@@ -157,6 +157,69 @@
       <path d="M7 11V7a5 5 0 0 1 10 0v4" />
     </template>
 
+    <!-- Psychiatric Consultations -->
+    <template v-else-if="name === 'psychiatric'">
+      <path d="M4.318 2.318a4.5 4.5 0 000 6.364L12 16.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 3.636 6.682 2.318a4.5 4.5 0 00-2.364 0z" />
+      <circle cx="12" cy="7" r="2" />
+    </template>
+
+    <!-- Psychological Consultations -->
+    <template v-else-if="name === 'psychotherapy'">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    </template>
+
+    <!-- Marriage/Family Counseling -->
+    <template v-else-if="name === 'family'">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      <path d="M12 11l2 2 4-4" />
+    </template>
+
+    <!-- Pahulayan Support Group -->
+    <template v-else-if="name === 'pahulayan'">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      <path d="M12 12l9 3-9 3-9-3 9-3z" />
+    </template>
+
+    <!-- Early Intervention -->
+    <template v-else-if="name === 'early'">
+      <circle cx="12" cy="7" r="4" />
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+      <path d="M12 3v4" />
+      <path d="M8 11h8" />
+    </template>
+
+    <!-- Bright Start Program -->
+    <template v-else-if="name === 'bright'">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M18 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <path d="M12 2v2" />
+      <path d="M4.22 4.22l1.42 1.42" />
+      <path d="M19.78 4.22l-1.42 1.42" />
+      <path d="M2 12h2" />
+      <path d="M20 12h2" />
+    </template>
+
+    <!-- Psychological Assessment -->
+    <template v-else-if="name === 'assessment'">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+      <polyline points="14 2 14 8 20 8" />
+      <line x1="16" y1="13" x2="8" y2="13" />
+      <line x1="16" y1="17" x2="8" y2="17" />
+      <line x1="10" y1="9" x2="8" y2="9" />
+      <circle cx="16" cy="16" r="6" fill="currentColor" fill-opacity="0.2" />
+      <path d="M16 13v6" />
+      <path d="M13 16h6" />
+    </template>
+
     <!-- Default -->
     <template v-else>
       <circle cx="12" cy="12" r="10" />

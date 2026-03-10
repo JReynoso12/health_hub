@@ -6,19 +6,31 @@
       <div
         class="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-soft"
       >
-        <span class="text-xl font-heading font-semibold">Ψ</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+        </svg>
       </div>
       <div>
         <p class="font-heading text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-50">
-          Psych Mental Hub
+          Gensan Psych
         </p>
         <p class="text-xs text-text-muted">
-          Gentle space for mental wellness
+          Mental Health Hub
         </p>
       </div>
     </div>
 
     <div class="flex flex-1 items-center justify-end gap-4 pl-6">
+      <!-- Mobile Menu Toggle -->
+      <button
+        class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/70 bg-white text-slate-500 shadow-sm transition hover:-translate-y-0.5 hover:bg-slate-50 hover:text-slate-700 hover:shadow-md lg:hidden dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+        aria-label="Toggle menu"
+        @click="$emit('toggleSidebar')"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd" />
+        </svg>
+      </button>
       <div class="relative hidden max-w-md flex-1 items-center md:flex">
         <span
           class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400"
@@ -40,7 +52,7 @@
         </span>
         <input
           type="search"
-          placeholder="Search tools, sessions, therapists..."
+          placeholder="Search services, therapists, programs..."
           class="w-full rounded-xl border border-slate-200/80 bg-slate-50/80 py-2.5 pl-9 pr-3 text-sm text-slate-700 outline-none ring-primary/10 transition focus:bg-white focus:ring dark:border-slate-800/80 dark:bg-slate-900/80 dark:text-slate-100"
         />
       </div>
@@ -105,16 +117,16 @@
           class="flex items-center gap-2 rounded-full border border-slate-200/70 bg-white px-2 py-1 text-sm shadow-sm transition hover:-translate-y-0.5 hover:bg-slate-50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800"
         >
           <img
-            src="https://api.dicebear.com/9.x/thumbs/svg?seed=psych-user"
-            alt="User avatar"
+            :src="userAvatar"
+            :alt="userName"
             class="h-8 w-8 rounded-full"
           />
           <div class="hidden text-left md:block">
             <p class="text-xs font-medium text-slate-900 dark:text-slate-50">
-              Dr. Alex Rivers
+              {{ userName }}
             </p>
             <p class="text-[11px] text-text-muted">
-              Clinical Psychologist
+              {{ userRole }}
             </p>
           </div>
           <svg
@@ -136,11 +148,32 @@
           class="absolute right-0 mt-2 w-52 rounded-xl border border-slate-100 bg-white p-1.5 text-sm shadow-xl dark:border-slate-800 dark:bg-slate-900"
         >
           <button
-            v-for="item in menuItems"
-            :key="item"
-            class="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-slate-700 transition hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
+            @click="handleMenuClick('Profile')"
+            class="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-slate-700 transition hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
           >
-            <span>{{ item }}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+            </svg>
+            <span>Profile</span>
+          </button>
+          <button
+            @click="handleMenuClick('Settings')"
+            class="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-slate-700 transition hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
+            </svg>
+            <span>Settings</span>
+          </button>
+          <div class="my-1 border-t border-slate-100 dark:border-slate-700"></div>
+          <button
+            @click="handleLogout"
+            class="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-rose-600 transition hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-900/20"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z" clip-rule="evenodd" />
+            </svg>
+            <span>Logout</span>
           </button>
         </div>
       </div>
@@ -151,15 +184,29 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 
-defineProps<{
+const props = defineProps<{
   isDark: boolean;
+  userName: string;
+  userRole: string;
+  userAvatar: string;
 }>();
 
-defineEmits<{
+const emit = defineEmits<{
   (e: 'toggle-theme'): void;
+  (e: 'logout'): void;
+  (e: 'navigate', view: string): void;
+  (e: 'toggleSidebar'): void;
 }>();
 
-const menuItems = ['Profile', 'Settings', 'Logout'];
 const open = ref(false);
-</script>
 
+const handleMenuClick = (item: string) => {
+  open.value = false;
+  emit('navigate', item.toLowerCase());
+};
+
+const handleLogout = () => {
+  open.value = false;
+  emit('logout');
+};
+</script>
