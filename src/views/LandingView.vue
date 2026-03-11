@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-background">
+  <div class="min-h-screen bg-background transition-colors duration-300" :class="{ 'dark bg-slate-950': isDark }">
     <!-- Navigation -->
     <nav class="fixed left-0 right-0 top-0 z-50 transition-all duration-300" :class="scrolled ? 'bg-white/80 shadow-soft backdrop-blur-md dark:bg-slate-900/80' : 'bg-transparent'">
       <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
@@ -43,12 +43,12 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-32">
+    <section class="relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-32 dark:bg-slate-950">
       <!-- Background Decorations -->
       <div class="absolute inset-0 overflow-hidden">
-        <div class="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-primary/10 blur-3xl"></div>
-        <div class="absolute top-40 -left-20 h-72 w-72 rounded-full bg-secondary/10 blur-3xl"></div>
-        <div class="absolute bottom-0 right-1/4 h-64 w-64 rounded-full bg-accent/10 blur-3xl"></div>
+        <div class="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-primary/10 blur-3xl dark:bg-primary/5"></div>
+        <div class="absolute top-40 -left-20 h-72 w-72 rounded-full bg-secondary/10 blur-3xl dark:bg-secondary/5"></div>
+        <div class="absolute bottom-0 right-1/4 h-64 w-64 rounded-full bg-accent/10 blur-3xl dark:bg-accent/5"></div>
       </div>
 
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -199,7 +199,7 @@
     </section>
 
     <!-- Features Section -->
-    <section id="features" class="py-20 lg:py-32">
+    <section id="features" class="py-20 lg:py-32 dark:bg-slate-950">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mb-16 text-center">
           <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">Features</p>
@@ -287,7 +287,7 @@
     </section>
 
     <!-- Services Section -->
-    <section id="services" class="bg-white py-20 dark:bg-slate-900/50 lg:py-32">
+    <section id="services" class="bg-white py-20 dark:bg-slate-900 lg:py-32">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mb-16 text-center">
           <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">Our Services</p>
@@ -402,7 +402,7 @@
     </section>
 
     <!-- Testimonials Section -->
-    <section id="testimonials" class="py-20 lg:py-32">
+    <section id="testimonials" class="py-20 lg:py-32 dark:bg-slate-950">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mb-16 text-center">
           <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">Testimonials</p>
@@ -437,7 +437,7 @@
     </section>
 
     <!-- CTA Section -->
-    <section class="py-20 lg:py-32">
+    <section class="py-20 lg:py-32 dark:bg-slate-950">
       <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-secondary px-6 py-16 text-center sm:px-12">
           <!-- Background Pattern -->
@@ -532,13 +532,34 @@ const emit = defineEmits<{
 
 const scrolled = ref(false);
 const mobileMenuOpen = ref(false);
+const isDark = ref(false);
 
 const handleScroll = () => {
   scrolled.value = window.scrollY > 50;
 };
 
+const checkDarkMode = () => {
+  // Check localStorage first
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme) {
+    isDark.value = savedTheme === 'dark';
+  } else {
+    // Check system preference
+    isDark.value = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+};
+
 onMounted(() => {
   window.addEventListener('scroll', handleScroll);
+  checkDarkMode();
+
+  // Listen for system theme changes
+  const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  mediaQuery.addEventListener('change', (e) => {
+    if (!localStorage.getItem('theme')) {
+      isDark.value = e.matches;
+    }
+  });
 });
 
 onUnmounted(() => {
