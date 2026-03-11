@@ -1,7 +1,13 @@
 <template>
+  <!-- LANDING PAGE -->
+  <LandingView
+    v-if="!isAuthenticated && !showLogin"
+    @navigate-login="showLogin = true"
+  />
+
   <!-- LOGIN VIEW -->
   <LoginView
-    v-if="!isAuthenticated"
+    v-else-if="!isAuthenticated && showLogin"
     @login="handleLogin"
   />
 
@@ -460,6 +466,7 @@ import Sidebar from './components/Sidebar.vue';
 import UiModal from './components/UiModal.vue';
 import UiToast from './components/UiToast.vue';
 import LoginView from './views/LoginView.vue';
+import LandingView from './views/LandingView.vue';
 
 // Import View Components
 import DashboardView from './views/DashboardView.vue';
@@ -494,6 +501,7 @@ import PsychologicalAssessmentView from './views/PsychologicalAssessmentView.vue
 
 // Authentication State
 const isAuthenticated = ref(false);
+const showLogin = ref(false);
 const currentUser = ref({
   id: 0,
   name: '',
@@ -518,6 +526,7 @@ const handleLogout = () => {
     avatar: '',
   };
   isAuthenticated.value = false;
+  showLogin.value = false;
   currentView.value = 'dashboard';
   showToast('You have been logged out successfully.');
 };
